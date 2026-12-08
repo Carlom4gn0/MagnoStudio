@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
 const {
   title = 'Magno Studio Web — Diseño, velocidad y conversión.',
   description = 'Agencia de desarrollo web premium. Landings de alta conversión, embudos de venta y sitios institucionales construidos con Astro. Diseño, velocidad y conversión.',
@@ -18,6 +20,26 @@ const {
     <title>{title}</title>
   </head>
   <body>
+    <Navbar />
     <slot />
+    <Footer />
   </body>
 </html>
+
+<script>
+  // Scroll reveal compartido por todas las páginas
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+  );
+  document
+    .querySelectorAll('.reveal, .reveal-left, .reveal-right')
+    .forEach((el) => observer.observe(el));
+</script>
