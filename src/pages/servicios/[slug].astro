@@ -1,0 +1,17 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ServicioPagina from '../../components/ServicioPagina.astro';
+import { servicios } from '../../data/servicios';
+
+export function getStaticPaths() {
+  return servicios.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+
+const { s } = Astro.props;
+---
+
+<Layout title={`${s.seoTitle} | Magno Studio Web`} description={s.seoDesc}>
+  <main>
+    <ServicioPagina s={s} />
+  </main>
+</Layout>
