@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BriefForm from '../components/BriefForm.astro';
+---
+
+<Layout
+  title="Contacto | Magno Studio Web"
+  description="Contanos qué querés construir y te respondemos por WhatsApp en menos de 24 horas con una propuesta a medida."
+>
+  <main>
+    <section class="ct-hero">
+      <div class="container">
+        <span class="eyebrow">Contacto</span>
+        <h1 class="section-title">Hablemos de<br /><em>tu proyecto.</em></h1>
+        <BriefForm />
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .ct-hero { padding: 160px 0 100px; }
+  .ct-hero .section-title { margin-bottom: 48px; }
+  @media (max-width: 860px) { .ct-hero { padding: 120px 0 72px; } }
+</style>

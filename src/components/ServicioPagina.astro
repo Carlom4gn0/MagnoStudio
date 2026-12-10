@@ -5,8 +5,8 @@ import type { Servicio } from '../data/servicios';
 interface Props { s: Servicio }
 const { s } = Astro.props;
 
-// El brief vive en la home; esta URL preselecciona el tipo de proyecto
-const briefUrl = `/?proyecto=${encodeURIComponent(s.valor)}#propuesta`;
+// El formulario vive en /contacto; esta URL preselecciona el tipo de proyecto
+const briefUrl = `/contacto?proyecto=${encodeURIComponent(s.valor)}`;
 ---
 
 <section class="svc-hero">
