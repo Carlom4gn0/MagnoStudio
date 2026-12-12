@@ -25,7 +25,7 @@ const year = new Date().getFullYear();
           <span class="f-logo-sub">Web Agency</span>
         </div>
       </a>
-      <p>Diseño, velocidad y conversión. Landings premium y embudos de venta construidos con Astro para infoproductores y empresas digitales.</p>
+      <p>Webs a medida para negocios: tiendas online, turneros y sitios que convierten visitas en clientes. Construidos con Astro.</p>
       <div class="footer-soc">
         <a href={IG} target="_blank" rel="noopener" aria-label="Instagram" class="soc ig">
           <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
@@ -48,7 +48,7 @@ const year = new Date().getFullYear();
         <li><a href="/#servicios">Servicios</a></li>
         <li><a href="/#proceso">Proceso</a></li>
         <li><a href="/proyectos">Proyectos</a></li>
-        <li><a href="/#nosotros">Nosotros</a></li>
+        <li><a href="/quienes-somos">Nosotros</a></li>
       </ul>
     </div>
 
@@ -66,7 +66,7 @@ const year = new Date().getFullYear();
   <div class="footer-bottom">
     <div class="container footer-bottom-inner">
       <p>© {year} Magno Studio Web · José Carlomagno · Santa Fe, Argentina</p>
-      <p class="footer-tech">Construido con Astro · Alojado en Netlify · Score 100/100</p>
+      <p class="footer-tech"><a href="/privacidad">Privacidad</a> · <a href="/terminos">Términos</a> · Construido con Astro · Alojado en Netlify</p>
     </div>
   </div>
 </footer>
@@ -182,7 +182,9 @@ const year = new Date().getFullYear();
   gap: 8px;
 }
 .footer-bottom p { font-size: 0.72rem; color: var(--white-soft); opacity: 0.3; }
-.footer-tech { font-size: 0.65rem !important; opacity: 0.15 !important; }
+.footer-tech { font-size: 0.65rem !important; opacity: 0.4 !important; }
+.footer-tech a { color: inherit; transition: color 0.2s; }
+.footer-tech a:hover { color: var(--gold); }
 
 /* WA flotante */
 .wa-float {

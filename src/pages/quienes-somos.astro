@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nosotros from '../components/Nosotros.astro';
+import Proceso from '../components/Proceso.astro';
+---
+
+<Layout
+  title="Quiénes somos | Magno Studio Web"
+  description="Magno Studio Web es un estudio boutique liderado por José Carlomagno: 10 años de experiencia en ventas y más de 4 en desarrollo web, en Santa Fe, Argentina."
+>
+  <main>
+    <div class="qs-top"><Nosotros /></div>
+    <Proceso />
+    <section class="qs-cta">
+      <div class="container qs-cta-inner reveal">
+        <h2 class="section-title">¿Hablamos de <em>tu proyecto?</em></h2>
+        <p>Contanos qué querés construir y te respondemos por WhatsApp en menos de 24 hs.</p>
+        <a href="/contacto" class="btn btn-gold">Pedí tu propuesta →</a>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .qs-top { padding-top: 60px; }
+  .qs-cta { background: var(--void-soft); }
+  .qs-cta-inner { text-align: center; max-width: 640px; display: flex; flex-direction: column; align-items: center; }
+  .qs-cta-inner p { color: var(--white-soft); font-weight: 300; line-height: 1.75; margin-bottom: 28px; }
+</style>
