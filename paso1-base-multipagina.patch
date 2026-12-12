@@ -1,0 +1,146 @@
+From 0077bf0a36b3a60ba5e59d2aa944f0539d59e136 Mon Sep 17 00:00:00 2001
+From: Magno Studio <dev@magnostudio.local>
+Date: Tue, 8 Dec 2026 14:08:51 +0000
+Subject: [PATCH] Paso 1: Navbar, Footer y scroll reveal en Layout; anclas
+ /#seccion
+
+---
+ src/components/Footer.astro | 10 +++++-----
+ src/components/Navbar.astro |  8 ++++----
+ src/layouts/Layout.astro    | 22 ++++++++++++++++++++++
+ src/pages/index.astro       | 21 ---------------------
+ 4 files changed, 31 insertions(+), 30 deletions(-)
+
+diff --git a/src/components/Footer.astro b/src/components/Footer.astro
+index 69918f1..f79c214 100644
+--- a/src/components/Footer.astro
++++ b/src/components/Footer.astro
+@@ -45,17 +45,17 @@ const year = new Date().getFullYear();
+     <div class="footer-nav">
+       <h5>Agencia</h5>
+       <ul>
+-        <li><a href="#servicios">Servicios</a></li>
+-        <li><a href="#proceso">Proceso</a></li>
+-        <li><a href="#portafolio">Portafolio</a></li>
+-        <li><a href="#nosotros">Nosotros</a></li>
++        <li><a href="/#servicios">Servicios</a></li>
++        <li><a href="/#proceso">Proceso</a></li>
++        <li><a href="/#portafolio">Portafolio</a></li>
++        <li><a href="/#nosotros">Nosotros</a></li>
+       </ul>
+     </div>
+ 
+     <div class="footer-nav">
+       <h5>Contacto</h5>
+       <ul>
+-        <li><a href="#propuesta">Solicitar propuesta</a></li>
++        <li><a href="/#propuesta">Solicitar propuesta</a></li>
+         <li><a href={WA} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+         <li><a href={IG} target="_blank" rel="noopener noreferrer">Instagram</a></li>
+       </ul>
+diff --git a/src/components/Navbar.astro b/src/components/Navbar.astro
+index 3c39280..afbeb39 100644
+--- a/src/components/Navbar.astro
++++ b/src/components/Navbar.astro
+@@ -25,10 +25,10 @@ const WA = 'https://wa.me/543424470962?text=Hola%2C%20quiero%20consultar%20sobre
+     </button>
+ 
+     <nav class="nav-links" id="nav-links">
+-      <a href="#servicios">Servicios</a>
+-      <a href="#proceso">Proceso</a>
+-      <a href="#portafolio">Portafolio</a>
+-      <a href="#nosotros">Nosotros</a>
++      <a href="/#servicios">Servicios</a>
++      <a href="/#proceso">Proceso</a>
++      <a href="/#portafolio">Portafolio</a>
++      <a href="/#nosotros">Nosotros</a>
+       <a href={WA} target="_blank" rel="noopener" class="btn btn-gold nav-cta">
+         Cotizar mi proyecto
+       </a>
+diff --git a/src/layouts/Layout.astro b/src/layouts/Layout.astro
+index fd19484..2d069f7 100644
+--- a/src/layouts/Layout.astro
++++ b/src/layouts/Layout.astro
+@@ -1,5 +1,7 @@
+ ---
+ import '../styles/global.css';
++import Navbar from '../components/Navbar.astro';
++import Footer from '../components/Footer.astro';
+ const {
+   title = 'Magno Studio Web — Diseño, velocidad y conversión.',
+   description = 'Agencia de desarrollo web premium. Landings de alta conversión, embudos de venta y sitios institucionales construidos con Astro. Diseño, velocidad y conversión.',
+@@ -18,6 +20,26 @@ const {
+     <title>{title}</title>
+   </head>
+   <body>
++    <Navbar />
+     <slot />
++    <Footer />
+   </body>
+ </html>
++
++<script>
++  // Scroll reveal compartido por todas las páginas
++  const observer = new IntersectionObserver(
++    (entries) => {
++      entries.forEach((e) => {
++        if (e.isIntersecting) {
++          e.target.classList.add('visible');
++          observer.unobserve(e.target);
++        }
++      });
++    },
++    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
++  );
++  document
++    .querySelectorAll('.reveal, .reveal-left, .reveal-right')
++    .forEach((el) => observer.observe(el));
++</script>
+diff --git a/src/pages/index.astro b/src/pages/index.astro
+index 366f22e..1218f57 100644
+--- a/src/pages/index.astro
++++ b/src/pages/index.astro
+@@ -1,17 +1,14 @@
+ ---
+ import Layout from '../layouts/Layout.astro';
+-import Navbar from '../components/Navbar.astro';
+ import Hero from '../components/Hero.astro';
+ import Servicios from '../components/Servicios.astro';
+ import Proceso from '../components/Proceso.astro';
+ import Portafolio from '../components/Portafolio.astro';
+ import Nosotros from '../components/Nosotros.astro';
+ import Contacto from '../components/Contacto.astro';
+-import Footer from '../components/Footer.astro';
+ ---
+ 
+ <Layout>
+-  <Navbar />
+   <main>
+     <Hero />
+     <Portafolio />
+@@ -20,22 +17,4 @@ import Footer from '../components/Footer.astro';
+     <Nosotros />
+     <Contacto />
+   </main>
+-  <Footer />
+ </Layout>
+-
+-<script>
+-// Scroll reveal
+-const observer = new IntersectionObserver(
+-  (entries) => {
+-    entries.forEach(e => {
+-      if (e.isIntersecting) {
+-        e.target.classList.add('visible');
+-        observer.unobserve(e.target);
+-      }
+-    });
+-  },
+-  { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+-);
+-document.querySelectorAll('.reveal, .reveal-left, .reveal-right')
+-  .forEach(el => observer.observe(el));
+-</script>
+-- 
+2.43.0
+

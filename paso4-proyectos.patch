@@ -1,0 +1,400 @@
+From 697c94a6d430f60775843e58899e2e75be136746 Mon Sep 17 00:00:00 2001
+From: Magno Studio <dev@magnostudio.local>
+Date: Wed, 9 Dec 2026 10:06:06 +0000
+Subject: [PATCH] Paso 4: pagina /proyectos y portafolio con datos compartidos
+
+---
+ src/components/Footer.astro         |  2 +-
+ src/components/Hero.astro           |  2 +-
+ src/components/Navbar.astro         |  2 +-
+ src/components/Portafolio.astro     | 96 +++++-----------------------
+ src/components/ServicioPagina.astro |  2 +-
+ src/data/proyectos.ts               | 70 ++++++++++++++++++++
+ src/pages/proyectos.astro           | 99 +++++++++++++++++++++++++++++
+ 7 files changed, 188 insertions(+), 85 deletions(-)
+ create mode 100644 src/data/proyectos.ts
+ create mode 100644 src/pages/proyectos.astro
+
+diff --git a/src/components/Footer.astro b/src/components/Footer.astro
+index f79c214..0fbd098 100644
+--- a/src/components/Footer.astro
++++ b/src/components/Footer.astro
+@@ -47,7 +47,7 @@ const year = new Date().getFullYear();
+       <ul>
+         <li><a href="/#servicios">Servicios</a></li>
+         <li><a href="/#proceso">Proceso</a></li>
+-        <li><a href="/#portafolio">Portafolio</a></li>
++        <li><a href="/proyectos">Proyectos</a></li>
+         <li><a href="/#nosotros">Nosotros</a></li>
+       </ul>
+     </div>
+diff --git a/src/components/Hero.astro b/src/components/Hero.astro
+index 520fab2..f18a57e 100644
+--- a/src/components/Hero.astro
++++ b/src/components/Hero.astro
+@@ -40,7 +40,7 @@ const stats = [
+         <a href="/#propuesta" class="btn btn-gold">
+           Pedí tu propuesta →
+         </a>
+-        <a href="#portafolio" class="btn btn-ghost">
++        <a href="/proyectos" class="btn btn-ghost">
+           Ver trabajos
+         </a>
+       </div>
+diff --git a/src/components/Navbar.astro b/src/components/Navbar.astro
+index afbeb39..fb73938 100644
+--- a/src/components/Navbar.astro
++++ b/src/components/Navbar.astro
+@@ -27,7 +27,7 @@ const WA = 'https://wa.me/543424470962?text=Hola%2C%20quiero%20consultar%20sobre
+     <nav class="nav-links" id="nav-links">
+       <a href="/#servicios">Servicios</a>
+       <a href="/#proceso">Proceso</a>
+-      <a href="/#portafolio">Portafolio</a>
++      <a href="/proyectos">Proyectos</a>
+       <a href="/#nosotros">Nosotros</a>
+       <a href={WA} target="_blank" rel="noopener" class="btn btn-gold nav-cta">
+         Cotizar mi proyecto
+diff --git a/src/components/Portafolio.astro b/src/components/Portafolio.astro
+index ef2100d..2b2f829 100644
+--- a/src/components/Portafolio.astro
++++ b/src/components/Portafolio.astro
+@@ -1,39 +1,5 @@
+ ---
+-const proyectos = [
+-  {
+-    nombre: 'CAMEES',
+-    categoria: 'Sitio institucional + CMS',
+-    desc: 'Sitio web completo para la Cámara de Mujeres Empresarias y Emprendedoras Santafesinas. Blog con panel Keystatic, formularios, secciones dinámicas y deploy en Netlify.',
+-    stack: ['Astro', 'Keystatic', 'Netlify', 'Node.js'],
+-    score: '100',
+-    img: '/images/portfolio/camees.jpg',
+-    url: 'https://camees.netlify.app/',
+-    destacado: true,
+-    color: '#e91e8c',
+-  },
+-  {
+-    nombre: 'Malu Peluqueria',
+-    categoria: 'Landing de peluqueria + turnos wsp',
+-    desc: 'Landing page de alta conversión, para que cada persona que ingrese pueda convertirce en futura cliente de la mano de Antonela.',
+-    stack: ['Astro', 'HTML', 'CSS'],
+-    score: '100',
+-    img: '/images/portfolio/malu-pelu.jpg',
+-    url: 'https://malu-peluqueria.vercel.app/',
+-    destacado: true,
+-    color: '#c9a96e',
+-  },
+-  {
+-    nombre: 'reloop-apple',
+-    categoria: 'Ventas de celulares Apple',
+-    desc: 'ReLoop Apple Lab — Ecommerce para reventa de iPhones nuevos y certificados. Catálogo con selector de color/capacidad y precio dinámico, cuotas sin interés, Plan Canje y cierre de venta directo por WhatsApp. Stack: Astro + Tailwind, 100% estático y optimizado para velocidad.',
+-    stack: ['Astro', 'Node.js', 'Netlify'],
+-    score: '100',
+-    img: '/images/portfolio/iphone-page.png',
+-    url: 'https://re-loop-app.vercel.app/',
+-    destacado: true,
+-    color: '#c9a96e',
+-  },
+-];
++import { proyectos } from '../data/proyectos';
+ ---
+ 
+ <section id="portafolio" class="portafolio">
+@@ -46,53 +12,40 @@ const proyectos = [
+         <em>lo que decimos.</em>
+       </h2>
+       <p class="port-sub">
+-        Cada proyecto entregado con score 100/100 en Google Lighthouse y código limpio que escala.
++        Webs reales para negocios y organizaciones de Santa Fe, y una demo propia para mostrar cómo trabajamos.
+       </p>
+     </div>
+ 
+     <div class="port-grid">
+       {proyectos.map((p, i) => (
+         <article
+-          class={`port-card reveal ${p.destacado ? 'destacado' : ''}`}
++          class="port-card reveal"
+           style={`animation-delay:${i*0.1}s`}
+         >
+-          {p.destacado && <span class="port-badge">Proyecto real</span>}
+-
+-          <div class="port-img" style={`--accent: ${p.color}`}>
+-            {p.img
+-              ? <img src={p.img} alt={p.nombre} loading="lazy" />
+-              : <div class="port-placeholder">
+-                  <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+-                    <rect width="40" height="40" rx="6" fill="rgba(201,169,110,0.06)" stroke="rgba(201,169,110,0.15)" stroke-width="1"/>
+-                    <path d="M10 28V14L20 22L30 14V28" stroke="rgba(201,169,110,0.4)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+-                  </svg>
+-                  <span>En camino</span>
+-                </div>
+-            }
++          <span class="port-badge">{p.etiqueta}</span>
++          <div class="port-img">
++            <img src={p.img} alt={p.nombre} loading="lazy" />
+             <div class="port-overlay"></div>
+-            <div class="port-score">
+-              <span>{p.score}</span>
+-              <small>/ 100</small>
+-            </div>
+           </div>
+-
+           <div class="port-body">
+             <span class="port-cat">{p.categoria}</span>
+             <h3>{p.nombre}</h3>
+-            <p>{p.desc}</p>
++            <p>{p.resultado}</p>
+             <div class="port-stack">
+               {p.stack.map(t => <span>{t}</span>)}
+             </div>
+-            {p.url !== '#' && (
+-              <a href={p.url} target="_blank" rel="noopener" class="port-link">
+-                Ver proyecto en vivo →
+-              </a>
+-            )}
++            <a href={p.url} target="_blank" rel="noopener noreferrer" class="port-link">
++              Ver proyecto en vivo →
++            </a>
+           </div>
+         </article>
+       ))}
+     </div>
+ 
++    <div class="port-more reveal">
++      <a href="/proyectos" class="btn btn-ghost">Ver todos los proyectos →</a>
++    </div>
++
+   </div>
+ </section>
+ 
+@@ -171,26 +124,6 @@ const proyectos = [
+   text-transform: uppercase;
+   color: var(--white-dim);
+ }
+-.port-score {
+-  position: absolute;
+-  bottom: 14px; right: 14px;
+-  background: rgba(8,8,8,0.9);
+-  border: 1px solid var(--border-gold);
+-  border-radius: var(--radius-sm);
+-  padding: 6px 10px;
+-  display: flex;
+-  align-items: baseline;
+-  gap: 3px;
+-}
+-.port-score span {
+-  font-family: var(--font-display);
+-  font-size: 1.2rem;
+-  font-weight: 600;
+-  color: var(--gold);
+-  line-height: 1;
+-}
+-.port-score small { font-size: 0.58rem; color: var(--white-soft); }
+-
+ .port-body { padding: 24px; }
+ .port-cat {
+   display: block;
+@@ -238,6 +171,7 @@ const proyectos = [
+   transition: letter-spacing 0.2s;
+ }
+ .port-link:hover { letter-spacing: 0.08em; }
++.port-more { margin-top: 48px; text-align: center; }
+ 
+ @media (max-width: 860px) {
+   .port-grid { grid-template-columns: 1fr; }
+diff --git a/src/components/ServicioPagina.astro b/src/components/ServicioPagina.astro
+index 7d45d6e..16545f1 100644
+--- a/src/components/ServicioPagina.astro
++++ b/src/components/ServicioPagina.astro
+@@ -17,7 +17,7 @@ const briefUrl = `/?proyecto=${encodeURIComponent(s.valor)}#propuesta`;
+     <p class="svc-lead">{s.heroBajada}</p>
+     <div class="svc-actions">
+       <a href={briefUrl} class="btn btn-gold">Pedí tu propuesta →</a>
+-      <a href="/#portafolio" class="btn btn-ghost">Ver trabajos</a>
++      <a href="/proyectos" class="btn btn-ghost">Ver trabajos</a>
+     </div>
+     <p class="svc-note">Alta inicial mínima · Primer mes sin cargo</p>
+   </div>
+diff --git a/src/data/proyectos.ts b/src/data/proyectos.ts
+new file mode 100644
+index 0000000..fc982b8
+--- /dev/null
++++ b/src/data/proyectos.ts
+@@ -0,0 +1,70 @@
++// Fuente única de proyectos: la usan la sección de la home y la página /proyectos.
++// Solo datos verificables: no agregar cifras que no estén medidas.
++
++export interface Proyecto {
++  slug: string;
++  nombre: string;
++  categoria: string;
++  etiqueta: string; // 'Cliente' o 'Proyecto propio · Demo'
++  esCliente: boolean;
++  desc: string;
++  resultado: string;
++  incluye: string[];
++  stack: string[];
++  img: string;
++  url: string;
++}
++
++export const proyectos: Proyecto[] = [
++  {
++    slug: 'camees',
++    nombre: 'CAMEES',
++    categoria: 'Sitio institucional + blog',
++    etiqueta: 'Cliente · Proyecto real',
++    esCliente: true,
++    desc: 'Sitio de la Cámara de Mujeres Empresarias y Emprendedoras Santafesinas. Presenta la institución, sus servicios y alianzas, publica novedades y permite asociarse desde un formulario.',
++    resultado: 'Más emprendedoras llegaron a consultar a través del sitio y se sumaron como nuevas integrantes.',
++    incluye: [
++      'Blog de novedades editable desde un panel propio',
++      'Formulario de asociación y formulario de contacto',
++      'Secciones de servicios, alianzas y testimonios',
++    ],
++    stack: ['Astro', 'Keystatic', 'Netlify', 'Node.js'],
++    img: '/images/portfolio/camees.jpg',
++    url: 'https://camees.netlify.app/',
++  },
++  {
++    slug: 'malu-peluqueria',
++    nombre: 'Malu Peluquería',
++    categoria: 'Landing + turnos por WhatsApp',
++    etiqueta: 'Cliente · Proyecto real',
++    esCliente: true,
++    desc: 'Landing para un salón de Santa Fe: presenta servicios y promociones, muestra trabajos reales y permite pedir turno eligiendo servicio, día y horario.',
++    resultado: 'Después del lanzamiento le llegaron más turnos desde el celular.',
++    incluye: [
++      'Reserva de turno con confirmación por WhatsApp',
++      'Promociones y servicios a la vista',
++      'Galería de trabajos y vínculo con sus redes',
++    ],
++    stack: ['Astro', 'HTML', 'CSS'],
++    img: '/images/portfolio/malu-pelu.jpg',
++    url: 'https://malu-peluqueria.vercel.app/',
++  },
++  {
++    slug: 'reloop-apple-lab',
++    nombre: 'ReLoop Apple Lab',
++    categoria: 'E-commerce de iPhones',
++    etiqueta: 'Proyecto propio · Demo',
++    esCliente: false,
++    desc: 'Demo propia de una tienda de iPhones nuevos y certificados, para mostrar cómo funciona una tienda sin comisiones por venta.',
++    resultado: 'Demo propia: no es un cliente ni tiene resultados medidos.',
++    incluye: [
++      'Catálogo con selector de color y capacidad, y precio dinámico',
++      'Cuotas y Plan Canje',
++      'Cierre de venta directo por WhatsApp',
++    ],
++    stack: ['Astro', 'Tailwind CSS'],
++    img: '/images/portfolio/iphone-page.png',
++    url: 'https://re-loop-app.vercel.app/',
++  },
++];
+diff --git a/src/pages/proyectos.astro b/src/pages/proyectos.astro
+new file mode 100644
+index 0000000..3298f63
+--- /dev/null
++++ b/src/pages/proyectos.astro
+@@ -0,0 +1,99 @@
++---
++import Layout from '../layouts/Layout.astro';
++import { proyectos } from '../data/proyectos';
++---
++
++<Layout
++  title="Proyectos | Magno Studio Web"
++  description="Casos reales de Magno Studio Web: sitio institucional con blog, landing con turnos por WhatsApp y una demo de e-commerce."
++>
++  <main>
++    <section class="pry-hero">
++      <div class="container">
++        <span class="eyebrow">Proyectos</span>
++        <h1 class="section-title">Webs que ya trabajan<br /><em>para sus negocios.</em></h1>
++        <p class="pry-lead">
++          Dos casos reales de Santa Fe y una demo propia. Te cuento qué se hizo en cada uno y qué pasó después.
++        </p>
++      </div>
++    </section>
++
++    <section class="pry-list">
++      <div class="container">
++        {proyectos.map((p, i) => (
++          <article id={p.slug} class={`pry-case reveal ${i % 2 ? 'alt' : ''}`}>
++            <a href={p.url} target="_blank" rel="noopener noreferrer" class="pry-img" aria-label={`Ver ${p.nombre} en vivo`}>
++              <img src={p.img} alt={p.nombre} loading="lazy" />
++            </a>
++            <div class="pry-body">
++              <span class="pry-tag">{p.etiqueta}</span>
++              <h2>{p.nombre}</h2>
++              <span class="pry-cat">{p.categoria}</span>
++              <p class="pry-desc">{p.desc}</p>
++
++              <h3>{p.esCliente ? 'Qué pasó después' : 'Sobre esta demo'}</h3>
++              <p class="pry-result">{p.resultado}</p>
++
++              <h3>Qué incluye</h3>
++              <ul class="pry-bullets">
++                {p.incluye.map((b) => <li><span>✓</span>{b}</li>)}
++              </ul>
++
++              <div class="pry-stack">{p.stack.map((t) => <span>{t}</span>)}</div>
++              <a href={p.url} target="_blank" rel="noopener noreferrer" class="pry-link">Ver proyecto en vivo →</a>
++            </div>
++          </article>
++        ))}
++      </div>
++    </section>
++
++    <section class="pry-cta">
++      <div class="container pry-cta-inner reveal">
++        <h2 class="section-title">¿Querés un caso <em>como estos?</em></h2>
++        <p>Completá un brief corto y te respondemos por WhatsApp con alcance, inversión y próximos pasos.</p>
++        <a href="/#propuesta" class="btn btn-gold">Pedí tu propuesta →</a>
++        <span class="pry-note">Alta inicial mínima · Primer mes sin cargo</span>
++      </div>
++    </section>
++  </main>
++</Layout>
++
++<style>
++  .pry-hero { padding: 170px 0 60px; }
++  .pry-lead { font-size: 1.05rem; color: var(--white-soft); font-weight: 300; line-height: 1.8; max-width: 560px; margin-top: 12px; }
++  .pry-list { background: var(--void-soft); padding-top: 90px; }
++  .pry-case {
++    display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center;
++    margin-bottom: 96px; scroll-margin-top: 110px;
++  }
++  .pry-case:last-child { margin-bottom: 0; }
++  .pry-case.alt .pry-img { order: 2; }
++  .pry-img {
++    display: block; border-radius: var(--radius); overflow: hidden;
++    border: 1px solid var(--border-gold); background: var(--void-card);
++  }
++  .pry-img img { width: 100%; height: auto; transition: transform 0.5s; }
++  .pry-img:hover img { transform: scale(1.03); }
++  .pry-tag { display: inline-block; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--void); background: var(--gold); padding: 5px 12px; border-radius: 2px; margin-bottom: 16px; }
++  .pry-body h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 300; color: var(--white); }
++  .pry-cat { display: block; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); opacity: 0.7; margin: 8px 0 18px; }
++  .pry-desc, .pry-result { font-size: 0.92rem; color: var(--white-soft); line-height: 1.75; font-weight: 300; }
++  .pry-body h3 { font-family: var(--font-body); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--white); margin: 24px 0 8px; }
++  .pry-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
++  .pry-bullets li { display: flex; gap: 9px; font-size: 0.85rem; color: var(--white-soft); font-weight: 300; }
++  .pry-bullets li span { color: var(--gold); font-size: 0.72rem; font-weight: 700; margin-top: 3px; }
++  .pry-stack { display: flex; flex-wrap: wrap; gap: 6px; margin: 22px 0 16px; }
++  .pry-stack span { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.08em; color: var(--gold); border: 1px solid rgba(201,169,110,0.18); padding: 3px 9px; border-radius: 2px; }
++  .pry-link { font-size: 0.8rem; font-weight: 500; color: var(--gold); letter-spacing: 0.04em; }
++
++  .pry-cta { background: var(--void); }
++  .pry-cta-inner { text-align: center; max-width: 640px; display: flex; flex-direction: column; align-items: center; }
++  .pry-cta-inner p { color: var(--white-soft); font-weight: 300; line-height: 1.75; margin-bottom: 28px; }
++  .pry-note { margin-top: 14px; font-size: 0.72rem; color: var(--white-dim); letter-spacing: 0.06em; }
++
++  @media (max-width: 900px) {
++    .pry-case { grid-template-columns: 1fr; gap: 28px; margin-bottom: 72px; }
++    .pry-case.alt .pry-img { order: 0; }
++    .pry-hero { padding: 130px 0 40px; }
++  }
++</style>
+-- 
+2.43.0
+

@@ -1,0 +1,321 @@
+From 7bbe6383416a37dc2c5c5e2ab5eb34706709bdc9 Mon Sep 17 00:00:00 2001
+From: Magno Studio <dev@magnostudio.local>
+Date: Sat, 12 Dec 2026 01:02:21 +0000
+Subject: [PATCH] Paso 6: quienes-somos, privacidad, terminos y footer
+
+---
+ src/components/BriefForm.astro   |  5 ++-
+ src/components/Footer.astro      | 10 +++--
+ src/components/LegalPagina.astro | 27 +++++++++++++
+ src/components/Navbar.astro      |  2 +-
+ src/components/Nosotros.astro    |  4 +-
+ src/pages/privacidad.astro       | 65 ++++++++++++++++++++++++++++++++
+ src/pages/quienes-somos.astro    | 29 ++++++++++++++
+ src/pages/terminos.astro         | 46 ++++++++++++++++++++++
+ 8 files changed, 179 insertions(+), 9 deletions(-)
+ create mode 100644 src/components/LegalPagina.astro
+ create mode 100644 src/pages/privacidad.astro
+ create mode 100644 src/pages/quienes-somos.astro
+ create mode 100644 src/pages/terminos.astro
+
+diff --git a/src/components/BriefForm.astro b/src/components/BriefForm.astro
+index 933f352..2030fcd 100644
+--- a/src/components/BriefForm.astro
++++ b/src/components/BriefForm.astro
+@@ -23,7 +23,7 @@ const proyectos = [...servicios.map((s) => s.valor), 'Todavía no lo tengo claro
+       <li><span>3</span>Analizamos tu caso y te enviamos la propuesta.</li>
+     </ol>
+     <p class="prop-privacy">
+-      Usamos tus datos solo para responder esta consulta. No los compartimos con terceros.
++      Usamos tus datos solo para responder esta consulta. Más en la <a href="/privacidad">política de privacidad</a>.
+     </p>
+   </div>
+ 
+@@ -73,7 +73,7 @@ const proyectos = [...servicios.map((s) => s.valor), 'Todavía no lo tengo claro
+ 
+       <button type="submit" class="btn btn-gold brief-submit">Pedir mi propuesta →</button>
+       <p class="brief-note">Los campos con * son obligatorios.</p>
+-      <p class="brief-legal">Al enviar, aceptás que usemos tus datos solo para responder tu consulta.</p>
++      <p class="brief-legal">Al enviar, aceptás nuestra <a href="/privacidad">política de privacidad</a>.</p>
+     </form>
+ 
+     <div class="brief-ok" role="status" hidden>
+@@ -217,6 +217,7 @@ const proyectos = [...servicios.map((s) => s.valor), 'Todavía no lo tengo claro
+ .brief-ok h3 { font-size: 1.4rem; font-weight: 300; color: var(--white); margin-bottom: 10px; }
+ .brief-ok p { font-size: 0.9rem; color: var(--white-soft); line-height: 1.7; font-weight: 300; margin-bottom: 22px; }
+ .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
++.brief-legal a, .prop-privacy a { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
+ .brief-legal { margin-top: 10px; font-size: 0.7rem; color: var(--white-dim); text-align: center; line-height: 1.6; }
+ </style>
+ 
+diff --git a/src/components/Footer.astro b/src/components/Footer.astro
+index 9665199..7ba2f52 100644
+--- a/src/components/Footer.astro
++++ b/src/components/Footer.astro
+@@ -25,7 +25,7 @@ const year = new Date().getFullYear();
+           <span class="f-logo-sub">Web Agency</span>
+         </div>
+       </a>
+-      <p>Diseño, velocidad y conversión. Landings premium y embudos de venta construidos con Astro para infoproductores y empresas digitales.</p>
++      <p>Webs a medida para negocios: tiendas online, turneros y sitios que convierten visitas en clientes. Construidos con Astro.</p>
+       <div class="footer-soc">
+         <a href={IG} target="_blank" rel="noopener" aria-label="Instagram" class="soc ig">
+           <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+@@ -48,7 +48,7 @@ const year = new Date().getFullYear();
+         <li><a href="/#servicios">Servicios</a></li>
+         <li><a href="/#proceso">Proceso</a></li>
+         <li><a href="/proyectos">Proyectos</a></li>
+-        <li><a href="/#nosotros">Nosotros</a></li>
++        <li><a href="/quienes-somos">Nosotros</a></li>
+       </ul>
+     </div>
+ 
+@@ -66,7 +66,7 @@ const year = new Date().getFullYear();
+   <div class="footer-bottom">
+     <div class="container footer-bottom-inner">
+       <p>© {year} Magno Studio Web · José Carlomagno · Santa Fe, Argentina</p>
+-      <p class="footer-tech">Construido con Astro · Alojado en Netlify · Score 100/100</p>
++      <p class="footer-tech"><a href="/privacidad">Privacidad</a> · <a href="/terminos">Términos</a> · Construido con Astro · Alojado en Netlify</p>
+     </div>
+   </div>
+ </footer>
+@@ -182,7 +182,9 @@ const year = new Date().getFullYear();
+   gap: 8px;
+ }
+ .footer-bottom p { font-size: 0.72rem; color: var(--white-soft); opacity: 0.3; }
+-.footer-tech { font-size: 0.65rem !important; opacity: 0.15 !important; }
++.footer-tech { font-size: 0.65rem !important; opacity: 0.4 !important; }
++.footer-tech a { color: inherit; transition: color 0.2s; }
++.footer-tech a:hover { color: var(--gold); }
+ 
+ /* WA flotante */
+ .wa-float {
+diff --git a/src/components/LegalPagina.astro b/src/components/LegalPagina.astro
+new file mode 100644
+index 0000000..742183a
+--- /dev/null
++++ b/src/components/LegalPagina.astro
+@@ -0,0 +1,27 @@
++---
++interface Props { titulo: string; actualizado: string }
++const { titulo, actualizado } = Astro.props;
++---
++
++<section class="legal">
++  <div class="container legal-inner">
++    <span class="eyebrow">Legal</span>
++    <h1 class="section-title">{titulo}</h1>
++    <p class="legal-date">Última actualización: {actualizado}</p>
++    <div class="legal-body"><slot /></div>
++  </div>
++</section>
++
++<style>
++  .legal { padding: 160px 0 100px; }
++  .legal-inner { max-width: 760px; }
++  .legal-date { font-size: 0.75rem; color: var(--white-dim); letter-spacing: 0.06em; margin-bottom: 40px; }
++  .legal-body :global(h2) { font-size: 1.25rem; font-weight: 300; color: var(--white); margin: 36px 0 10px; }
++  .legal-body :global(p), .legal-body :global(li) { font-size: 0.92rem; color: var(--white-soft); line-height: 1.8; font-weight: 300; }
++  .legal-body :global(p) { margin-bottom: 12px; }
++  .legal-body :global(ul) { margin: 0 0 12px 20px; }
++  .legal-body :global(li) { margin-bottom: 6px; }
++  .legal-body :global(a) { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
++  .legal-body :global(strong) { color: var(--white); font-weight: 500; }
++  @media (max-width: 860px) { .legal { padding: 120px 0 72px; } }
++</style>
+diff --git a/src/components/Navbar.astro b/src/components/Navbar.astro
+index fb73938..3d52bbb 100644
+--- a/src/components/Navbar.astro
++++ b/src/components/Navbar.astro
+@@ -28,7 +28,7 @@ const WA = 'https://wa.me/543424470962?text=Hola%2C%20quiero%20consultar%20sobre
+       <a href="/#servicios">Servicios</a>
+       <a href="/#proceso">Proceso</a>
+       <a href="/proyectos">Proyectos</a>
+-      <a href="/#nosotros">Nosotros</a>
++      <a href="/quienes-somos">Nosotros</a>
+       <a href={WA} target="_blank" rel="noopener" class="btn btn-gold nav-cta">
+         Cotizar mi proyecto
+       </a>
+diff --git a/src/components/Nosotros.astro b/src/components/Nosotros.astro
+index 25b0e72..d664da1 100644
+--- a/src/components/Nosotros.astro
++++ b/src/components/Nosotros.astro
+@@ -17,7 +17,7 @@ const LI = 'https://www.linkedin.com/in/josé-carlomagno-015a8810b';
+       <p>
+         Magno Studio Web no es una agencia de decenas de empleados con proyectos genéricos en serie.
+         Somos un estudio boutique liderado por <strong>José Carlomagno</strong>, desarrollador web
+-        con más de 4 años de experiencia construyendo presencia digital para negocios que quieren
++        con 10 años de experiencia en ventas y más de 4 en desarrollo web, construyendo presencia digital para negocios que quieren
+         resultados reales.
+       </p>
+       <p>
+@@ -27,7 +27,7 @@ const LI = 'https://www.linkedin.com/in/josé-carlomagno-015a8810b';
+       </p>
+       <p>
+         Trabajamos con el stack tecnológico más moderno disponible — <strong>Astro, Node.js y Netlify</strong> —
+-        para garantizar sitios con velocidad absoluta, seguridad total y cero costos de hosting ocultos.
++        para lograr sitios rápidos, seguros y fáciles de escalar.
+       </p>
+ 
+       <div class="nos-valores">
+diff --git a/src/pages/privacidad.astro b/src/pages/privacidad.astro
+new file mode 100644
+index 0000000..44465bc
+--- /dev/null
++++ b/src/pages/privacidad.astro
+@@ -0,0 +1,65 @@
++---
++import Layout from '../layouts/Layout.astro';
++import LegalPagina from '../components/LegalPagina.astro';
++const WA = 'https://wa.me/543424470962';
++---
++
++<Layout title="Política de privacidad | Magno Studio Web" description="Cómo usa Magno Studio Web los datos personales que recibe a través del formulario de contacto.">
++  <main>
++    <LegalPagina titulo="Política de privacidad" actualizado="diciembre de 2026">
++      <h2>Quién es responsable</h2>
++      <p>
++        El responsable del tratamiento de tus datos es <strong>José Carlomagno</strong> (Magno Studio Web),
++        con domicilio en Santa Fe, Argentina. Podés escribirnos por <a href={WA} target="_blank" rel="noopener noreferrer">WhatsApp</a>.
++      </p>
++
++      <h2>Qué datos recibimos</h2>
++      <p>Solo los que completás en el formulario de contacto:</p>
++      <ul>
++        <li>Nombre y número de WhatsApp.</li>
++        <li>Nombre de tu negocio o marca (opcional).</li>
++        <li>El tipo de proyecto que necesitás y los detalles que quieras agregar (opcional).</li>
++      </ul>
++
++      <h2>Para qué los usamos</h2>
++      <p>
++        Únicamente para responder tu consulta y, si corresponde, enviarte una propuesta. No los usamos para
++        publicidad de terceros ni los vendemos.
++      </p>
++
++      <h2>Dónde se almacenan</h2>
++      <p>
++        El formulario funciona con Netlify, el proveedor donde está alojado el sitio, que almacena las consultas
++        y puede hacerlo en servidores ubicados fuera de Argentina. Si escribís por WhatsApp, también rige la
++        política de esa plataforma.
++      </p>
++
++      <h2>Cookies y servicios externos</h2>
++      <p>
++        Este sitio no utiliza cookies de seguimiento ni de publicidad. Las tipografías se cargan desde Google Fonts,
++        por lo que Google puede recibir tu dirección IP al visitar el sitio.
++      </p>
++
++      <h2>Cuánto tiempo los conservamos</h2>
++      <p>
++        El tiempo necesario para responder tu consulta y gestionar la propuesta. Podés pedirnos en cualquier momento que los eliminemos.
++      </p>
++
++      <h2>Tus derechos</h2>
++      <p>
++        Podés solicitar el acceso, la rectificación o la supresión de tus datos escribiéndonos por WhatsApp.
++        El titular de los datos personales tiene la facultad de ejercer el derecho de acceso a los mismos en forma gratuita
++        a intervalos no inferiores a seis meses, salvo que se acredite un interés legítimo al efecto, conforme lo establecido en el
++        artículo 14, inciso 3 de la Ley Nº 25.326.
++      </p>
++      <p>
++        La Agencia de Acceso a la Información Pública, en su carácter de Órgano de Control de la Ley Nº 25.326,
++        tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos
++        por incumplimiento de las normas vigentes en materia de protección de datos personales.
++      </p>
++
++      <h2>Cambios</h2>
++      <p>Si modificamos esta política, publicaremos la versión actualizada en esta página con su fecha.</p>
++    </LegalPagina>
++  </main>
++</Layout>
+diff --git a/src/pages/quienes-somos.astro b/src/pages/quienes-somos.astro
+new file mode 100644
+index 0000000..50c7ab8
+--- /dev/null
++++ b/src/pages/quienes-somos.astro
+@@ -0,0 +1,29 @@
++---
++import Layout from '../layouts/Layout.astro';
++import Nosotros from '../components/Nosotros.astro';
++import Proceso from '../components/Proceso.astro';
++---
++
++<Layout
++  title="Quiénes somos | Magno Studio Web"
++  description="Magno Studio Web es un estudio boutique liderado por José Carlomagno: 10 años de experiencia en ventas y más de 4 en desarrollo web, en Santa Fe, Argentina."
++>
++  <main>
++    <div class="qs-top"><Nosotros /></div>
++    <Proceso />
++    <section class="qs-cta">
++      <div class="container qs-cta-inner reveal">
++        <h2 class="section-title">¿Hablamos de <em>tu proyecto?</em></h2>
++        <p>Contanos qué querés construir y te respondemos por WhatsApp en menos de 24 hs.</p>
++        <a href="/contacto" class="btn btn-gold">Pedí tu propuesta →</a>
++      </div>
++    </section>
++  </main>
++</Layout>
++
++<style>
++  .qs-top { padding-top: 60px; }
++  .qs-cta { background: var(--void-soft); }
++  .qs-cta-inner { text-align: center; max-width: 640px; display: flex; flex-direction: column; align-items: center; }
++  .qs-cta-inner p { color: var(--white-soft); font-weight: 300; line-height: 1.75; margin-bottom: 28px; }
++</style>
+diff --git a/src/pages/terminos.astro b/src/pages/terminos.astro
+new file mode 100644
+index 0000000..21c6c49
+--- /dev/null
++++ b/src/pages/terminos.astro
+@@ -0,0 +1,46 @@
++---
++import Layout from '../layouts/Layout.astro';
++import LegalPagina from '../components/LegalPagina.astro';
++---
++
++<Layout title="Términos y condiciones | Magno Studio Web" description="Condiciones de uso del sitio de Magno Studio Web y alcance de las propuestas comerciales.">
++  <main>
++    <LegalPagina titulo="Términos y condiciones" actualizado="diciembre de 2026">
++      <h2>Sobre este sitio</h2>
++      <p>
++        Este sitio presenta los servicios de desarrollo web de <strong>Magno Studio Web</strong> (José Carlomagno, Santa Fe, Argentina).
++        Al usarlo aceptás estas condiciones.
++      </p>
++
++      <h2>Información y propuestas</h2>
++      <p>
++        El contenido del sitio es informativo. No publicamos tarifas porque cada proyecto es distinto: el alcance,
++        la inversión y las condiciones comerciales (incluidos el alta inicial, la mensualidad y los beneficios
++        vigentes) se detallan en cada propuesta y recién rigen cuando la aceptás.
++      </p>
++      <p>Enviar el formulario de contacto no genera ninguna obligación para ninguna de las partes.</p>
++
++      <h2>Casos y resultados</h2>
++      <p>
++        Los proyectos mostrados son ejemplos de nuestro trabajo. Los resultados de cada negocio dependen de
++        muchos factores y no constituyen una garantía de resultados futuros. Los proyectos marcados como
++        demo son propios y se muestran a modo de ejemplo.
++      </p>
++
++      <h2>Propiedad intelectual</h2>
++      <p>
++        Los textos, diseños, código y marcas del sitio pertenecen a Magno Studio Web o a sus respectivos titulares,
++        y no pueden reproducirse sin autorización. Las marcas y capturas de clientes se muestran con fines de portafolio.
++      </p>
++
++      <h2>Enlaces externos</h2>
++      <p>El sitio enlaza a páginas de terceros (por ejemplo, proyectos de clientes y redes sociales). No somos responsables por su contenido.</p>
++
++      <h2>Datos personales</h2>
++      <p>El tratamiento de tus datos se explica en la <a href="/privacidad">política de privacidad</a>.</p>
++
++      <h2>Ley aplicable</h2>
++      <p>Estas condiciones se rigen por las leyes de la República Argentina. Para cualquier controversia, serán competentes los tribunales ordinarios de la ciudad de Santa Fe.</p>
++    </LegalPagina>
++  </main>
++</Layout>
+-- 
+2.43.0
+

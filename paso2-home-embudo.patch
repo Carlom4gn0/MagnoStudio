@@ -1,0 +1,158 @@
+From 910d58e7251393d9f3f7894cd9f99f7277cddb3c Mon Sep 17 00:00:00 2001
+From: Magno Studio <dev@magnostudio.local>
+Date: Tue, 8 Dec 2026 15:46:14 +0000
+Subject: [PATCH] Paso 2: hero con gancho y 3 servicios reales en la home
+
+---
+ src/components/Hero.astro      | 39 ++++++++++++----------------
+ src/components/Servicios.astro | 47 ++++++++++++++--------------------
+ 2 files changed, 35 insertions(+), 51 deletions(-)
+
+diff --git a/src/components/Hero.astro b/src/components/Hero.astro
+index 65bef81..520fab2 100644
+--- a/src/components/Hero.astro
++++ b/src/components/Hero.astro
+@@ -1,11 +1,8 @@
+ ---
+-const WA = 'https://wa.me/543424470962?text=Hola%2C%20quiero%20hablar%20con%20Magno%20Studio%20sobre%20mi%20proyecto%20web.';
+-
+ const stats = [
+-  { num: '100%',  label: 'Performance',    icon: '⚡' },
+-  { num: '< 1s', label: 'Tiempo de carga',     icon: '🚀' },
+-  { num: 'Mas', label: 'Más conversiones',    icon: '📈' },
+-  { num: '4+',   label: 'Años de experiencia', icon: '🏆' },
++  { num: '10+',   label: 'Años en ventas',           icon: '💼' },
++  { num: '4+',    label: 'Años en desarrollo web',   icon: '💻' },
++  { num: '24 hs', label: 'Respuesta a tu consulta',  icon: '⏱️' },
+ ];
+ ---
+ 
+@@ -29,23 +26,19 @@ const stats = [
+       </div>
+ 
+       <h1 class="hero-title fade-up" style="animation-delay:0.18s">
+-        <span class="title-pre">Diseño,</span>
+-        <em>velocidad</em>
+-        <span class="title-amp">&amp;</span>
+-        <strong>conversión.</strong>
++        <span class="title-pre">Una web que</span>
++        <em>te trae clientes,</em>
++        <strong>no solo visitas.</strong>
+       </h1>
+ 
+       <p class="hero-desc fade-up" style="animation-delay:0.32s">
+-        En Magno Studio construimos Soluciones digitales que trabajan por tu negocio las 24 horas.
+-        Landings de alta conversión, embudos de venta y sitios institucionales premium
+-        desarrollados con <strong>Astro</strong> — el framework más rápido del mercado.
+-        <br/><br/>
+-        Web genérica vs solución digital diseñada para tu negocio.
++        Landings, tiendas online y turneros que convierten visitas en clientes.
++        Empezás con un <strong>alta mínima</strong> y el <strong>primer mes va sin cargo</strong>.
+       </p>
+ 
+       <div class="hero-actions fade-up" style="animation-delay:0.46s">
+-        <a href={WA} target="_blank" rel="noopener" class="btn btn-gold">
+-          Quiero mi sitio premium →
++        <a href="/#propuesta" class="btn btn-gold">
++          Pedí tu propuesta →
+         </a>
+         <a href="#portafolio" class="btn btn-ghost">
+           Ver trabajos
+@@ -81,17 +74,17 @@ const stats = [
+ 
+       <!-- Floating cards -->
+       <div class="float-card fc1">
+-        <span>🔥</span>
++        <span>🌟</span>
+         <div>
+-          <strong>Lanzamiento exitoso</strong>
+-          <small>CAMEES · Sitio live en producción</small>
++          <strong>Más emprendedoras se suman</strong>
++          <small>CAMEES · Nuevas integrantes desde la web</small>
+         </div>
+       </div>
+       <div class="float-card fc2">
+-        <span>⚡</span>
++        <span>📱</span>
+         <div>
+-          <strong>0.3s carga</strong>
+-          <small>vs 4.2s web generica</small>
++          <strong>Más turnos desde el celular</strong>
++          <small>Malu Peluquería · Reservas online</small>
+         </div>
+       </div>
+     </div>
+diff --git a/src/components/Servicios.astro b/src/components/Servicios.astro
+index 4ad4c4a..7b68298 100644
+--- a/src/components/Servicios.astro
++++ b/src/components/Servicios.astro
+@@ -5,39 +5,30 @@ const WA_NUMBER = '543424470962';
+ const servicios = [
+   {
+     num: '01',
+-    icon: '🎯',
+-    titulo: 'Landing Pages de Alta Conversión',
+-    desc: 'Una sola página construida para convertir. Cada sección, cada copy y cada botón están diseñados con un objetivo: que el visitante compre, se suscriba o te contacte.',
+-    bullets: ['Diseño 100% a medida', 'Copy persuasivo incluido', 'Integración WhatsApp / Email', 'Optimizada para anuncios'],
+-    cta: 'Quiero mi landing',
+-    valor: 'Landing page de alta conversión',
++    icon: '🛒',
++    titulo: 'Tienda Online sin comisiones por venta',
++    desc: 'Tu catálogo online con diseño a tu marca, para vender productos físicos sin que una plataforma se quede con un porcentaje de cada venta.',
++    bullets: ['Sin comisiones por venta', 'Diseño a medida de tu marca', 'Cierre de venta por WhatsApp', 'Pensada para celular'],
++    cta: 'Quiero mi tienda',
++    valor: 'Tienda online sin comisiones',
+   },
+   {
+     num: '02',
+-    icon: '🚀',
+-    titulo: 'Embudos de Venta Completos',
+-    desc: 'Sistema completo de páginas: captura, ventas, upsell y agradecimiento. Diseñado para guiar al usuario paso a paso hasta el checkout sin fricciones.',
+-    bullets: ['Funnel de hasta 5 páginas', 'Integración con pasarela de pago', 'Email marketing conectado', 'A/B testing incluido'],
+-    cta: 'Quiero mi embudo',
+-    valor: 'Embudo de ventas completo',
++    icon: '📅',
++    titulo: 'Web con Turnero Online 24/7',
++    desc: 'Para peluquerías, estética, uñas y barberías: tus clientes reservan solos a cualquier hora, y vos dejás de contestar mensajes para coordinar turnos.',
++    bullets: ['Reservas las 24 horas', 'Funciona desde el celular', 'Integración con WhatsApp', 'Diseño a medida de tu negocio'],
++    cta: 'Quiero mi turnero',
++    valor: 'Web con turnero online 24/7',
+   },
+   {
+     num: '03',
+-    icon: '🏢',
+-    titulo: 'Sitios Institucionales Premium',
+-    desc: 'Para empresas, ONGs y organizaciones que necesitan presencia digital seria. Multi-sección, con blog, formularios y panel de administración propio.',
+-    bullets: ['Múltiples secciones y páginas', 'Blog con CMS Keystatic', 'Panel admin propio', 'SEO técnico avanzado'],
+-    cta: 'Quiero mi sitio',
+-    valor: 'Sitio institucional premium',
+-  },
+-  {
+-    num: '04',
+-    icon: '🔧',
+-    titulo: 'Mantenimiento y Soporte Mensual',
+-    desc: 'Tu sitio siempre actualizado, seguro y funcionando. Actualizaciones de contenido, nuevas secciones, correcciones y soporte técnico prioritario.',
+-    bullets: ['Actualizaciones ilimitadas de contenido', 'Nuevas secciones mensuales', 'Monitoreo de performance', 'Soporte prioritario 24hs'],
+-    cta: 'Consultar plan',
+-    valor: 'Mantenimiento y soporte mensual',
++    icon: '⚙️',
++    titulo: 'Sistemas de Ventas y Automatización con IA',
++    desc: 'Dashboards comerciales y automatizaciones que te ahorran tareas repetitivas, ordenan tus ventas y te muestran qué está funcionando.',
++    bullets: ['Sistemas de ventas a medida', 'Dashboards comerciales', 'Automatizaciones con IA', 'Menos trabajo manual'],
++    cta: 'Quiero automatizar',
++    valor: 'Sistema de ventas y automatización con IA',
+   },
+ ];
+ 
+@@ -101,7 +92,7 @@ const plazos = ['Lo antes posible', 'En 1 o 2 meses', 'Más adelante, estoy expl
+         <h3>Contanos qué querés construir.</h3>
+         <p>
+           Cada proyecto es distinto, por eso no publicamos tarifas. Completá el brief y
+-          te respondemos por WhatsApp con una propuesta que incluye alcance, inversión y próximos pasos.
++          te respondemos por WhatsApp con una propuesta que incluye alcance, inversión y próximos pasos. El alta inicial se descuenta del total y el primer mes va sin cargo.
+         </p>
+         <ol class="prop-steps">
+           <li><span>1</span>Completás el brief en menos de 2 minutos.</li>
+-- 
+2.43.0
+

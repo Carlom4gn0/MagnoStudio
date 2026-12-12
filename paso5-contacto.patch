@@ -1,0 +1,780 @@
+From dcce61640a0572b4083657cd2b6ba82a49ea0474 Mon Sep 17 00:00:00 2001
+From: Magno Studio <dev@magnostudio.local>
+Date: Thu, 10 Dec 2026 18:15:59 +0000
+Subject: [PATCH] Paso 5: /contacto con formulario Netlify Forms (sin inversion
+ estimada)
+
+---
+ src/components/BriefForm.astro      | 311 +++++++++++++++++++++++++++
+ src/components/Contacto.astro       |   2 +-
+ src/components/Footer.astro         |   2 +-
+ src/components/Hero.astro           |   2 +-
+ src/components/ServicioPagina.astro |   4 +-
+ src/components/Servicios.astro      | 320 +---------------------------
+ src/pages/contacto.astro            |  25 +++
+ src/pages/proyectos.astro           |   2 +-
+ 8 files changed, 347 insertions(+), 321 deletions(-)
+ create mode 100644 src/components/BriefForm.astro
+ create mode 100644 src/pages/contacto.astro
+
+diff --git a/src/components/BriefForm.astro b/src/components/BriefForm.astro
+new file mode 100644
+index 0000000..933f352
+--- /dev/null
++++ b/src/components/BriefForm.astro
+@@ -0,0 +1,311 @@
++---
++import { servicios } from '../data/servicios';
++
++// Número de WhatsApp (sin +, sin espacios) para el mensaje de confirmación.
++const WA_NUMBER = '543424470962';
++
++// Opciones del formulario. Editá este array para cambiarlas.
++const proyectos = [...servicios.map((s) => s.valor), 'Todavía no lo tengo claro'];
++---
++
++<div id="propuesta" class="propuesta reveal">
++  <div class="prop-intro">
++    <span class="eyebrow">Propuesta a medida</span>
++    <h2>Contanos qué querés construir.</h2>
++    <p>
++      Cada proyecto es distinto, por eso no publicamos tarifas. Completá el formulario y te respondemos
++      por WhatsApp con una propuesta que incluye alcance, inversión y próximos pasos.
++      El alta inicial se descuenta del total y el primer mes va sin cargo.
++    </p>
++    <ol class="prop-steps">
++      <li><span>1</span>Completás el formulario en menos de 1 minuto.</li>
++      <li><span>2</span>Te respondemos por WhatsApp en menos de 24 hs.</li>
++      <li><span>3</span>Analizamos tu caso y te enviamos la propuesta.</li>
++    </ol>
++    <p class="prop-privacy">
++      Usamos tus datos solo para responder esta consulta. No los compartimos con terceros.
++    </p>
++  </div>
++
++  <div class="brief-wrap">
++    <form
++      id="brief-form"
++      class="brief"
++      name="contacto"
++      method="POST"
++      data-netlify="true"
++      data-netlify-honeypot="bot-field"
++      data-wa={WA_NUMBER}
++      novalidate
++    >
++      <input type="hidden" name="form-name" value="contacto" />
++      <p class="hp-field" aria-hidden="true">
++        <label>No completar este campo <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
++      </p>
++
++      <div class="brief-grid">
++        <div class="field">
++          <label for="b-nombre">Nombre <span aria-hidden="true">*</span></label>
++          <input id="b-nombre" name="nombre" type="text" maxlength="60" autocomplete="name" required />
++        </div>
++        <div class="field">
++          <label for="b-whatsapp">WhatsApp <span aria-hidden="true">*</span></label>
++          <input id="b-whatsapp" name="whatsapp" type="tel" maxlength="25" autocomplete="tel" inputmode="tel" placeholder="Ej: 342 123-4567" required />
++        </div>
++        <div class="field">
++          <label for="b-negocio">Negocio o marca</label>
++          <input id="b-negocio" name="negocio" type="text" maxlength="80" autocomplete="organization" />
++        </div>
++        <div class="field">
++          <label for="b-proyecto">¿Qué necesitás? <span aria-hidden="true">*</span></label>
++          <select id="b-proyecto" name="proyecto" required>
++            <option value="">Seleccioná una opción</option>
++            {proyectos.map((o) => <option value={o}>{o}</option>)}
++          </select>
++        </div>
++        <div class="field field-full">
++          <label for="b-detalle">Detalles del proyecto</label>
++          <textarea id="b-detalle" name="detalle" rows="4" maxlength="500" placeholder="Opcional: qué vendés, a quién, qué te gustaría lograr."></textarea>
++        </div>
++      </div>
++
++      <p class="brief-error" role="alert" aria-live="polite" hidden></p>
++
++      <button type="submit" class="btn btn-gold brief-submit">Pedir mi propuesta →</button>
++      <p class="brief-note">Los campos con * son obligatorios.</p>
++      <p class="brief-legal">Al enviar, aceptás que usemos tus datos solo para responder tu consulta.</p>
++    </form>
++
++    <div class="brief-ok" role="status" hidden>
++      <h3>¡Recibimos tu consulta!</h3>
++      <p>Te respondemos por WhatsApp en menos de 24 hs. Si querés adelantar la conversación, escribinos ahora.</p>
++      <a class="btn btn-gold brief-wa" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp →</a>
++    </div>
++  </div>
++</div>
++
++<style>
++/* Brief de proyecto */
++.propuesta {
++  display: grid;
++  grid-template-columns: 5fr 7fr;
++  gap: 56px;
++  margin-top: 72px;
++  padding: 48px;
++  border: 1px solid var(--border-gold, var(--border));
++  border-radius: var(--radius);
++  background: rgba(201,169,110,0.03);
++  scroll-margin-top: 110px;
++}
++.prop-intro h2 {
++  font-family: var(--font-display);
++  font-size: 1.7rem;
++  font-weight: 300;
++  color: var(--white);
++  line-height: 1.2;
++  margin: 10px 0 14px;
++}
++.prop-intro > p {
++  font-size: 0.88rem;
++  color: var(--white-soft);
++  line-height: 1.7;
++  font-weight: 300;
++  margin-bottom: 24px;
++}
++.prop-steps { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
++.prop-steps li {
++  display: flex;
++  align-items: center;
++  gap: 12px;
++  font-size: 0.82rem;
++  color: var(--white-soft);
++  font-weight: 300;
++}
++.prop-steps li span {
++  width: 24px;
++  height: 24px;
++  flex-shrink: 0;
++  border-radius: 50%;
++  border: 1px solid var(--border-gold, var(--gold));
++  color: var(--gold);
++  font-size: 0.7rem;
++  font-weight: 700;
++  display: flex;
++  align-items: center;
++  justify-content: center;
++}
++.prop-intro .prop-privacy {
++  font-size: 0.74rem;
++  color: var(--white-dim);
++  line-height: 1.6;
++  margin: 0;
++}
++
++.brief-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
++.field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
++.field-full { grid-column: 1 / -1; }
++.field label {
++  font-size: 0.64rem;
++  font-weight: 700;
++  letter-spacing: 0.14em;
++  text-transform: uppercase;
++  color: var(--white-soft);
++}
++.field label span { color: var(--gold); }
++.field input,
++.field select,
++.field textarea {
++  width: 100%;
++  box-sizing: border-box;
++  max-width: 100%;
++  background: rgba(255,255,255,0.03);
++  border: 1px solid var(--border);
++  border-radius: var(--radius-sm);
++  padding: 12px 14px;
++  font-family: inherit;
++  font-size: 0.88rem;
++  color: var(--white);
++  outline: none;
++  transition: border-color 0.2s, box-shadow 0.2s;
++}
++.field input::placeholder,
++.field textarea::placeholder { color: var(--white-dim); }
++.field textarea { resize: vertical; min-height: 96px; }
++.field select {
++  appearance: none;
++  -webkit-appearance: none;
++  padding-right: 38px;
++  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a96e' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
++  background-repeat: no-repeat;
++  background-position: right 14px center;
++}
++.field select option { background: var(--void-card); color: var(--white); }
++.field input:focus,
++.field select:focus,
++.field textarea:focus {
++  border-color: var(--gold);
++  box-shadow: 0 0 0 3px rgba(201,169,110,0.12);
++}
++.field [aria-invalid="true"] { border-color: #e5484d; }
++
++.brief-error {
++  margin-top: 16px;
++  padding: 10px 14px;
++  border: 1px solid rgba(229,72,77,0.4);
++  border-radius: var(--radius-sm);
++  background: rgba(229,72,77,0.08);
++  color: #f2999c;
++  font-size: 0.8rem;
++}
++.brief-submit { width: 100%; justify-content: center; margin-top: 20px; padding: 14px 20px; }
++.brief-note { margin-top: 10px; font-size: 0.7rem; color: var(--white-dim); text-align: center; }
++
++@media (max-width: 960px) {
++  .propuesta { grid-template-columns: 1fr; gap: 36px; padding: 32px 24px; }
++}
++@media (max-width: 560px) {
++  .brief-grid { grid-template-columns: 1fr; }
++}
++
++.brief-ok {
++  padding: 36px 28px;
++  border: 1px solid var(--border-gold);
++  border-radius: var(--radius);
++  background: rgba(201,169,110,0.05);
++  text-align: center;
++}
++.brief-ok h3 { font-size: 1.4rem; font-weight: 300; color: var(--white); margin-bottom: 10px; }
++.brief-ok p { font-size: 0.9rem; color: var(--white-soft); line-height: 1.7; font-weight: 300; margin-bottom: 22px; }
++.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
++.brief-legal { margin-top: 10px; font-size: 0.7rem; color: var(--white-dim); text-align: center; line-height: 1.6; }
++</style>
++
++<script>
++  const form = document.getElementById('brief-form') as HTMLFormElement | null;
++
++  if (form) {
++    const waNumber = (form.dataset.wa || '').replace(/\D/g, '');
++    const errorBox = form.querySelector('.brief-error') as HTMLElement | null;
++    const okBox = document.querySelector('.brief-ok') as HTMLElement | null;
++    const okLink = okBox?.querySelector('.brief-wa') as HTMLAnchorElement | null;
++    const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
++
++    // Quita caracteres de control y de dirección de texto (evita mensajes manipulados)
++    const BAD = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g;
++    const cleanLine = (v: unknown, max: number) =>
++      String(v == null ? '' : v).replace(BAD, ' ').replace(/[\r\n\t]+/g, ' ').replace(/ {2,}/g, ' ').trim().slice(0, max);
++    const cleanText = (v: unknown, max: number) =>
++      String(v == null ? '' : v).replace(/\r\n?/g, '\n').replace(BAD, ' ').replace(/[ \t]{2,}/g, ' ')
++        .replace(/\n{3,}/g, '\n\n').trim().slice(0, max);
++
++    const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
++
++    const showError = (msg: string) => {
++      if (!errorBox) return;
++      errorBox.textContent = msg;
++      errorBox.hidden = false;
++    };
++    const clearError = () => {
++      if (errorBox) errorBox.hidden = true;
++      form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
++    };
++
++    // Preselecciona el proyecto si llega desde una página de servicio (?proyecto=...)
++    const pre = new URLSearchParams(location.search).get('proyecto');
++    const sel = field('proyecto') as unknown as HTMLSelectElement;
++    if (pre && sel && [...sel.options].some((o) => o.value === pre)) sel.value = pre;
++
++    form.addEventListener('input', clearError);
++
++    form.addEventListener('submit', async (e) => {
++      e.preventDefault();
++      clearError();
++
++      // Honeypot: un bot lo completa, una persona no
++      if (field('bot-field').value) return;
++
++      const data = {
++        nombre: cleanLine(field('nombre').value, 60),
++        whatsapp: cleanLine(field('whatsapp').value, 25),
++        negocio: cleanLine(field('negocio').value, 80),
++        proyecto: cleanLine(field('proyecto').value, 80),
++        detalle: cleanText(field('detalle').value, 500),
++      };
++
++      const missing = (['nombre', 'whatsapp', 'proyecto'] as const).filter((k) => !data[k]);
++      const phoneOk = /^[\d+\s().-]{8,25}$/.test(data.whatsapp) && data.whatsapp.replace(/\D/g, '').length >= 8;
++      if (missing.length || !phoneOk) {
++        const bad = missing.length ? missing : (['whatsapp'] as const);
++        bad.forEach((k) => field(k).setAttribute('aria-invalid', 'true'));
++        field(bad[0]).focus();
++        showError(missing.length ? 'Completá los campos obligatorios para enviar.' : 'Revisá tu número de WhatsApp.');
++        return;
++      }
++
++      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Enviando…'; }
++
++      try {
++        const body = new URLSearchParams({ 'form-name': 'contacto', 'bot-field': '', ...data }).toString();
++        const res = await fetch('/', {
++          method: 'POST',
++          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
++          body,
++        });
++        if (!res.ok) throw new Error('HTTP ' + res.status);
++
++        const lines = ['Hola, acabo de enviar el formulario en la web de Magno Studio.', ''];
++        lines.push('Nombre: ' + data.nombre);
++        if (data.negocio) lines.push('Negocio: ' + data.negocio);
++        lines.push('Proyecto: ' + data.proyecto);
++        if (okLink && waNumber) okLink.href = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(lines.join('\n'));
++        else if (okLink) okLink.hidden = true;
++
++        form.hidden = true;
++        if (okBox) { okBox.hidden = false; okBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
++      } catch {
++        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Pedir mi propuesta →'; }
++        showError('No pudimos enviar el formulario. Probá de nuevo o escribinos por WhatsApp.');
++      }
++    });
++  }
++</script>
+diff --git a/src/components/Contacto.astro b/src/components/Contacto.astro
+index 5ed2ea8..c6c8a27 100644
+--- a/src/components/Contacto.astro
++++ b/src/components/Contacto.astro
+@@ -19,7 +19,7 @@ const GH = 'https://github.com/Carlom4gn0';
+         Describime tu proyecto y en menos de 24 horas te respondo con una propuesta concreta,
+         un presupuesto claro y un plan de trabajo. Sin rodeos.
+       </p>
+-      <a href={WA} target="_blank" rel="noopener" class="btn btn-gold cta-btn">
++      <a href="/contacto" class="btn btn-gold cta-btn">
+         Iniciar mi proyecto ahora →
+       </a>
+       <span class="cta-note">Respuesta garantizada en menos de 24hs · Sin compromiso</span>
+diff --git a/src/components/Footer.astro b/src/components/Footer.astro
+index 0fbd098..9665199 100644
+--- a/src/components/Footer.astro
++++ b/src/components/Footer.astro
+@@ -55,7 +55,7 @@ const year = new Date().getFullYear();
+     <div class="footer-nav">
+       <h5>Contacto</h5>
+       <ul>
+-        <li><a href="/#propuesta">Solicitar propuesta</a></li>
++        <li><a href="/contacto">Solicitar propuesta</a></li>
+         <li><a href={WA} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+         <li><a href={IG} target="_blank" rel="noopener noreferrer">Instagram</a></li>
+       </ul>
+diff --git a/src/components/Hero.astro b/src/components/Hero.astro
+index f18a57e..815055d 100644
+--- a/src/components/Hero.astro
++++ b/src/components/Hero.astro
+@@ -37,7 +37,7 @@ const stats = [
+       </p>
+ 
+       <div class="hero-actions fade-up" style="animation-delay:0.46s">
+-        <a href="/#propuesta" class="btn btn-gold">
++        <a href="/contacto" class="btn btn-gold">
+           Pedí tu propuesta →
+         </a>
+         <a href="/proyectos" class="btn btn-ghost">
+diff --git a/src/components/ServicioPagina.astro b/src/components/ServicioPagina.astro
+index 16545f1..c8f02a8 100644
+--- a/src/components/ServicioPagina.astro
++++ b/src/components/ServicioPagina.astro
+@@ -5,8 +5,8 @@ import type { Servicio } from '../data/servicios';
+ interface Props { s: Servicio }
+ const { s } = Astro.props;
+ 
+-// El brief vive en la home; esta URL preselecciona el tipo de proyecto
+-const briefUrl = `/?proyecto=${encodeURIComponent(s.valor)}#propuesta`;
++// El formulario vive en /contacto; esta URL preselecciona el tipo de proyecto
++const briefUrl = `/contacto?proyecto=${encodeURIComponent(s.valor)}`;
+ ---
+ 
+ <section class="svc-hero">
+diff --git a/src/components/Servicios.astro b/src/components/Servicios.astro
+index 72511ba..b92a2a4 100644
+--- a/src/components/Servicios.astro
++++ b/src/components/Servicios.astro
+@@ -1,27 +1,5 @@
+ ---
+ import { servicios } from '../data/servicios';
+-
+-// Número de WhatsApp (sin +, sin espacios). Todos los briefs se envían acá.
+-const WA_NUMBER = '543424470962';
+-
+-
+-// Opciones del brief. Editá estos arrays para cambiar el formulario.
+-const proyectos = [...servicios.map((s) => s.valor), 'Todavía no lo tengo claro'];
+-const objetivos = [
+-  'Recibir más consultas o reservas',
+-  'Vender online',
+-  'Tener una presencia institucional profesional',
+-  'Lanzar un producto o servicio nuevo',
+-  'Mejorar mi sitio actual',
+-];
+-const inversiones = [
+-  'Hasta USD 1.000',
+-  'USD 1.000 a 2.000',
+-  'USD 2.000 a 3.500',
+-  'Más de USD 3.500',
+-  'Prefiero que me orienten',
+-];
+-const plazos = ['Lo antes posible', 'En 1 o 2 meses', 'Más adelante, estoy explorando'];
+ ---
+ 
+ <section id="servicios" class="servicios">
+@@ -58,80 +36,10 @@ const plazos = ['Lo antes posible', 'En 1 o 2 meses', 'Más adelante, estoy expl
+       ))}
+     </div>
+ 
+-    <!-- Brief de proyecto: arma un mensaje de WhatsApp, no se guarda ningún dato -->
+-    <div id="propuesta" class="propuesta reveal">
+-      <div class="prop-intro">
+-        <span class="eyebrow">Propuesta a medida</span>
+-        <h3>Contanos qué querés construir.</h3>
+-        <p>
+-          Cada proyecto es distinto, por eso no publicamos tarifas. Completá el brief y
+-          te respondemos por WhatsApp con una propuesta que incluye alcance, inversión y próximos pasos. El alta inicial se descuenta del total y el primer mes va sin cargo.
+-        </p>
+-        <ol class="prop-steps">
+-          <li><span>1</span>Completás el brief en menos de 2 minutos.</li>
+-          <li><span>2</span>Se abre WhatsApp con tus datos ya escritos.</li>
+-          <li><span>3</span>Analizamos tu caso y te enviamos la propuesta.</li>
+-        </ol>
+-        <p class="prop-privacy">
+-          Tus datos no se guardan en este sitio: solo se arman en un mensaje que enviás vos.
+-        </p>
+-      </div>
+-
+-      <form id="brief-form" class="brief" data-wa={WA_NUMBER} novalidate>
+-        <div class="brief-grid">
+-          <div class="field">
+-            <label for="b-nombre">Nombre <span aria-hidden="true">*</span></label>
+-            <input id="b-nombre" name="nombre" type="text" maxlength="60" autocomplete="name" required />
+-          </div>
+-          <div class="field">
+-            <label for="b-negocio">Negocio o marca</label>
+-            <input id="b-negocio" name="negocio" type="text" maxlength="80" autocomplete="organization" />
+-          </div>
+-          <div class="field">
+-            <label for="b-proyecto">¿Qué necesitás? <span aria-hidden="true">*</span></label>
+-            <select id="b-proyecto" name="proyecto" required>
+-              <option value="">Seleccioná una opción</option>
+-              {proyectos.map((o) => <option value={o}>{o}</option>)}
+-            </select>
+-          </div>
+-          <div class="field">
+-            <label for="b-objetivo">Objetivo principal <span aria-hidden="true">*</span></label>
+-            <select id="b-objetivo" name="objetivo" required>
+-              <option value="">Seleccioná una opción</option>
+-              {objetivos.map((o) => <option value={o}>{o}</option>)}
+-            </select>
+-          </div>
+-          <div class="field">
+-            <label for="b-inversion">Inversión estimada <span aria-hidden="true">*</span></label>
+-            <select id="b-inversion" name="inversion" required>
+-              <option value="">Seleccioná una opción</option>
+-              {inversiones.map((o) => <option value={o}>{o}</option>)}
+-            </select>
+-          </div>
+-          <div class="field">
+-            <label for="b-plazo">Plazo</label>
+-            <select id="b-plazo" name="plazo">
+-              <option value="">Seleccioná una opción</option>
+-              {plazos.map((o) => <option value={o}>{o}</option>)}
+-            </select>
+-          </div>
+-          <div class="field field-full">
+-            <label for="b-sitio">Sitio web o Instagram actual</label>
+-            <input id="b-sitio" name="sitio" type="text" maxlength="120" autocomplete="off" placeholder="Opcional" />
+-          </div>
+-          <div class="field field-full">
+-            <label for="b-detalle">Detalles del proyecto</label>
+-            <textarea id="b-detalle" name="detalle" rows="4" maxlength="500" placeholder="Opcional: qué vendés, a quién, qué te gustaría lograr."></textarea>
+-          </div>
+-        </div>
+-
+-        <p class="brief-error" role="alert" aria-live="polite" hidden></p>
+-
+-        <button type="submit" class="btn btn-gold brief-submit">Enviar brief por WhatsApp →</button>
+-        <p class="brief-note">Los campos con * son obligatorios.</p>
+-      </form>
++    <div class="srv-more reveal">
++      <a href="/contacto" class="btn btn-gold">Pedí tu propuesta →</a>
++      <span>Alta inicial mínima · Primer mes sin cargo</span>
+     </div>
+-
+   </div>
+ </section>
+ 
+@@ -225,224 +133,6 @@ const plazos = ['Lo antes posible', 'En 1 o 2 meses', 'Más adelante, estoy expl
+ 
+ .srv-cta { justify-content: center; }
+ 
+-/* Brief de proyecto */
+-.propuesta {
+-  display: grid;
+-  grid-template-columns: 5fr 7fr;
+-  gap: 56px;
+-  margin-top: 72px;
+-  padding: 48px;
+-  border: 1px solid var(--border-gold, var(--border));
+-  border-radius: var(--radius);
+-  background: rgba(201,169,110,0.03);
+-  scroll-margin-top: 110px;
+-}
+-.prop-intro h3 {
+-  font-family: var(--font-display);
+-  font-size: 1.7rem;
+-  font-weight: 300;
+-  color: var(--white);
+-  line-height: 1.2;
+-  margin: 10px 0 14px;
+-}
+-.prop-intro > p {
+-  font-size: 0.88rem;
+-  color: var(--white-soft);
+-  line-height: 1.7;
+-  font-weight: 300;
+-  margin-bottom: 24px;
+-}
+-.prop-steps { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+-.prop-steps li {
+-  display: flex;
+-  align-items: center;
+-  gap: 12px;
+-  font-size: 0.82rem;
+-  color: var(--white-soft);
+-  font-weight: 300;
+-}
+-.prop-steps li span {
+-  width: 24px;
+-  height: 24px;
+-  flex-shrink: 0;
+-  border-radius: 50%;
+-  border: 1px solid var(--border-gold, var(--gold));
+-  color: var(--gold);
+-  font-size: 0.7rem;
+-  font-weight: 700;
+-  display: flex;
+-  align-items: center;
+-  justify-content: center;
+-}
+-.prop-intro .prop-privacy {
+-  font-size: 0.74rem;
+-  color: var(--white-dim);
+-  line-height: 1.6;
+-  margin: 0;
+-}
+-
+-.brief-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+-.field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+-.field-full { grid-column: 1 / -1; }
+-.field label {
+-  font-size: 0.64rem;
+-  font-weight: 700;
+-  letter-spacing: 0.14em;
+-  text-transform: uppercase;
+-  color: var(--white-soft);
+-}
+-.field label span { color: var(--gold); }
+-.field input,
+-.field select,
+-.field textarea {
+-  width: 100%;
+-  box-sizing: border-box;
+-  max-width: 100%;
+-  background: rgba(255,255,255,0.03);
+-  border: 1px solid var(--border);
+-  border-radius: var(--radius-sm);
+-  padding: 12px 14px;
+-  font-family: inherit;
+-  font-size: 0.88rem;
+-  color: var(--white);
+-  outline: none;
+-  transition: border-color 0.2s, box-shadow 0.2s;
+-}
+-.field input::placeholder,
+-.field textarea::placeholder { color: var(--white-dim); }
+-.field textarea { resize: vertical; min-height: 96px; }
+-.field select {
+-  appearance: none;
+-  -webkit-appearance: none;
+-  padding-right: 38px;
+-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a96e' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+-  background-repeat: no-repeat;
+-  background-position: right 14px center;
+-}
+-.field select option { background: var(--void-card); color: var(--white); }
+-.field input:focus,
+-.field select:focus,
+-.field textarea:focus {
+-  border-color: var(--gold);
+-  box-shadow: 0 0 0 3px rgba(201,169,110,0.12);
+-}
+-.field [aria-invalid="true"] { border-color: #e5484d; }
+-
+-.brief-error {
+-  margin-top: 16px;
+-  padding: 10px 14px;
+-  border: 1px solid rgba(229,72,77,0.4);
+-  border-radius: var(--radius-sm);
+-  background: rgba(229,72,77,0.08);
+-  color: #f2999c;
+-  font-size: 0.8rem;
+-}
+-.brief-submit { width: 100%; justify-content: center; margin-top: 20px; padding: 14px 20px; }
+-.brief-note { margin-top: 10px; font-size: 0.7rem; color: var(--white-dim); text-align: center; }
+-
+-@media (max-width: 960px) {
+-  .propuesta { grid-template-columns: 1fr; gap: 36px; padding: 32px 24px; }
+-}
+-@media (max-width: 560px) {
+-  .brief-grid { grid-template-columns: 1fr; }
+-}
++.srv-more { margin-top: 48px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
++.srv-more span { font-size: 0.72rem; color: var(--white-dim); letter-spacing: 0.06em; }
+ </style>
+-
+-<script>
+-  // Arma un mensaje de WhatsApp con los datos del brief. No envía nada a ningún servidor.
+-  const form = document.getElementById('brief-form');
+-
+-  if (form) {
+-    const waNumber = (form.dataset.wa || '').replace(/\D/g, '');
+-    const errorBox = form.querySelector('.brief-error');
+-
+-    // Quita caracteres de control y de dirección de texto (evita mensajes manipulados)
+-    const BAD = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g;
+-    const cleanLine = (v, max) =>
+-      String(v == null ? '' : v).replace(BAD, ' ').replace(/[\r\n\t]+/g, ' ').replace(/ {2,}/g, ' ').trim().slice(0, max);
+-    const cleanText = (v, max) =>
+-      String(v == null ? '' : v).replace(/\r\n?/g, '\n').replace(BAD, ' ').replace(/[ \t]{2,}/g, ' ')
+-        .replace(/\n{3,}/g, '\n\n').trim().slice(0, max);
+-
+-    const showError = (msg) => {
+-      if (!errorBox) return;
+-      errorBox.textContent = msg;
+-      errorBox.hidden = false;
+-    };
+-    const clearError = () => {
+-      if (errorBox) errorBox.hidden = true;
+-      form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+-    };
+-
+-    // Los botones de cada servicio preseleccionan el tipo de proyecto
+-    document.querySelectorAll('[data-servicio]').forEach((link) => {
+-      link.addEventListener('click', () => {
+-        const select = form.elements.namedItem('proyecto');
+-        if (select && link.dataset.servicio) select.value = link.dataset.servicio;
+-        const nombre = form.elements.namedItem('nombre');
+-        if (nombre) setTimeout(() => nombre.focus({ preventScroll: true }), 500);
+-      });
+-    });
+-
+-    // Preselecciona el proyecto si llega desde una página de servicio (?proyecto=...)
+-    const pre = new URLSearchParams(location.search).get('proyecto');
+-    const proyectoSelect = form.elements.namedItem('proyecto');
+-    if (pre && proyectoSelect && [...proyectoSelect.options].some((o) => o.value === pre)) {
+-      proyectoSelect.value = pre;
+-    }
+-
+-    form.addEventListener('input', clearError);
+-
+-    form.addEventListener('submit', (e) => {
+-      e.preventDefault();
+-      clearError();
+-
+-      const get = (name) => form.elements.namedItem(name);
+-      const data = {
+-        nombre: cleanLine(get('nombre').value, 60),
+-        negocio: cleanLine(get('negocio').value, 80),
+-        proyecto: cleanLine(get('proyecto').value, 80),
+-        objetivo: cleanLine(get('objetivo').value, 80),
+-        inversion: cleanLine(get('inversion').value, 40),
+-        plazo: cleanLine(get('plazo').value, 40),
+-        sitio: cleanLine(get('sitio').value, 120),
+-        detalle: cleanText(get('detalle').value, 500),
+-      };
+-
+-      const required = ['nombre', 'proyecto', 'objetivo', 'inversion'];
+-      const missing = required.filter((k) => !data[k]);
+-      if (missing.length) {
+-        missing.forEach((k) => get(k).setAttribute('aria-invalid', 'true'));
+-        get(missing[0]).focus();
+-        showError('Completá los campos obligatorios para enviar el brief.');
+-        return;
+-      }
+-      if (!waNumber) {
+-        showError('No pudimos abrir WhatsApp. Escribinos desde el botón flotante.');
+-        return;
+-      }
+-
+-      const lines = ['Hola, quiero solicitar una propuesta a Magno Studio.', ''];
+-      lines.push('Nombre: ' + data.nombre);
+-      if (data.negocio) lines.push('Negocio: ' + data.negocio);
+-      lines.push('Proyecto: ' + data.proyecto);
+-      lines.push('Objetivo: ' + data.objetivo);
+-      lines.push('Inversión estimada: ' + data.inversion);
+-      if (data.plazo) lines.push('Plazo: ' + data.plazo);
+-      if (data.sitio) lines.push('Sitio actual: ' + data.sitio);
+-      if (data.detalle) lines.push('', 'Detalles: ' + data.detalle);
+-
+-      const url = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(lines.join('\n'));
+-
+-      // window.open con noopener devuelve null; un <a> temporal abre la pestaña de forma segura
+-      const a = document.createElement('a');
+-      a.href = url;
+-      a.target = '_blank';
+-      a.rel = 'noopener noreferrer';
+-      document.body.appendChild(a);
+-      a.click();
+-      a.remove();
+-    });
+-  }
+-</script>
+-
+diff --git a/src/pages/contacto.astro b/src/pages/contacto.astro
+new file mode 100644
+index 0000000..6ad8803
+--- /dev/null
++++ b/src/pages/contacto.astro
+@@ -0,0 +1,25 @@
++---
++import Layout from '../layouts/Layout.astro';
++import BriefForm from '../components/BriefForm.astro';
++---
++
++<Layout
++  title="Contacto | Magno Studio Web"
++  description="Contanos qué querés construir y te respondemos por WhatsApp en menos de 24 horas con una propuesta a medida."
++>
++  <main>
++    <section class="ct-hero">
++      <div class="container">
++        <span class="eyebrow">Contacto</span>
++        <h1 class="section-title">Hablemos de<br /><em>tu proyecto.</em></h1>
++        <BriefForm />
++      </div>
++    </section>
++  </main>
++</Layout>
++
++<style>
++  .ct-hero { padding: 160px 0 100px; }
++  .ct-hero .section-title { margin-bottom: 48px; }
++  @media (max-width: 860px) { .ct-hero { padding: 120px 0 72px; } }
++</style>
+diff --git a/src/pages/proyectos.astro b/src/pages/proyectos.astro
+index 3298f63..1851dc6 100644
+--- a/src/pages/proyectos.astro
++++ b/src/pages/proyectos.astro
+@@ -51,7 +51,7 @@ import { proyectos } from '../data/proyectos';
+       <div class="container pry-cta-inner reveal">
+         <h2 class="section-title">¿Querés un caso <em>como estos?</em></h2>
+         <p>Completá un brief corto y te respondemos por WhatsApp con alcance, inversión y próximos pasos.</p>
+-        <a href="/#propuesta" class="btn btn-gold">Pedí tu propuesta →</a>
++        <a href="/contacto" class="btn btn-gold">Pedí tu propuesta →</a>
+         <span class="pry-note">Alta inicial mínima · Primer mes sin cargo</span>
+       </div>
+     </section>
+-- 
+2.43.0
+

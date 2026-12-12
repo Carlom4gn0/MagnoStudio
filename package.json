@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@astrojs/netlify": "^5.5.0",
-    "@astrojs/sitemap": "^3.2.1",
+    "@astrojs/sitemap": "^3.7.8",
     "astro": "^4.15.0"
   }
 }
