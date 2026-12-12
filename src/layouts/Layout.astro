@@ -2,22 +2,67 @@
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+
 const {
-  title = 'Magno Studio Web — Diseño, velocidad y conversión.',
-  description = 'Agencia de desarrollo web premium. Landings de alta conversión, embudos de venta y sitios institucionales construidos con Astro. Diseño, velocidad y conversión.',
+  title = 'Magno Studio Web — Una web que te trae clientes, no solo visitas',
+  description = 'Estudio de desarrollo web en Santa Fe, Argentina. Tiendas online sin comisiones, webs con turnero 24/7 y landings que convierten visitas en clientes.',
+  image = '/images/og-image.jpg',
 } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Magno Studio Web',
+  url: Astro.site?.href,
+  logo: new URL('/favicon.png', Astro.site).href,
+  image: ogImage,
+  description,
+  founder: { '@type': 'Person', name: 'José Carlomagno' },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Santa Fe',
+    addressCountry: 'AR',
+  },
+  areaServed: 'AR',
+  sameAs: [
+    'https://www.instagram.com/magnostudioweb',
+    'https://www.linkedin.com/in/jos%C3%A9-carlomagno-015a8810b',
+    'https://github.com/Carlom4gn0',
+  ],
+};
 ---
+
 <!DOCTYPE html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080808" />
+    <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Magno Studio Web" />
+    <meta property="og:locale" content="es_AR" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title}</title>
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
     <Navbar />
